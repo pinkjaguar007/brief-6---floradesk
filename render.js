@@ -1,11 +1,17 @@
+
+
 const plantsGrid = document.getElementById('plants-grid');
 const template = document.getElementById('plant-template');
 
 
 // renderPlants function  to show plants on the page 
+
+
+
 export function renderPlants(plants) {
 
     plantsGrid.innerHTML = "";
+    
 
     plants.forEach((plant) => {
 
