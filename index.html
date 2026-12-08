@@ -1,266 +1,217 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FloraDesk — Gestion de Pépinière</title>
+    <title>FloraDesk — Nursery management</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="bg-orange-50/40 text-stone-800">
-
+<body class="bg-orange-50/40 text-stone-800 min-h-screen">
 
     <header class="bg-white border-b border-stone-200">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-
-                <div>
-                    <h1 class="text-lg font-bold text-teal-950 leading-none">FloraDesk</h1>
-                    <span class="text-xs text-stone-500">Atelier & Pépinière</span>
-                </div>
+        <div class="w-full px-4 py-4 flex items-center justify-between gap-4">
+            <div>
+                <h1 class="text-xl font-bold text-teal-950">FloraDesk</h1>
+                <p class="text-xs text-stone-500">Nursery management</p>
             </div>
 
             <button id="btn-open-modal" type="button"
-                class="bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
-                add new plant
+                class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm">
+                Add plant
             </button>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <main class="w-full px-4 py-6 space-y-6">
 
-        <section aria-label="Tableau de bord et météo" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-            <div class="lg:col-span-5 flex flex-col justify-between gap-3">
-                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-stone-500"> stock</p>
-                        <p id="kpi-refs" class="text-2xl font-bold text-stone-900"></p>
-                    </div>
-                </div>
-
-                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-stone-500">Quantity</p>
-                        <p id="kpi-qty" class="text-2xl font-bold text-stone-900"></p>
-                    </div>
-                </div>
-
-                <div class="bg-white p-4 rounded-2xl border border-stone-200 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-stone-500">total value</p>
-                        <p id="kpi-value" class="text-2xl font-bold text-teal-800"></p>
-                    </div>
-                </div>
+        <!-- KPIs -->
+        <section aria-label="Stock indicators" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">References</p>
+                <p id="kpi-refs" class="text-3xl font-bold text-stone-900 mt-1"></p>
             </div>
 
-            <div
-                class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-5 flex flex-col justify-between space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wide text-teal-700"> weather-city </span>
-                        <h2 id="weather-city" class="text-xl font-bold text-stone-900">Casablanca</h2>
-                    </div>
-
-                    <form id="weather-form" class="flex flex-wrap gap-2">
-                        <select id="city-select" aria-label="Choisir une ville"
-                            class="bg-stone-100 text-sm rounded-xl px-3 py-2 border border-stone-200">
-                            <option value="Casablanca">Casablanca</option>
-                            <option value="Rabat">Rabat</option>
-                            <option value="Safi">Safi</option>
-                            <option value="Marrakech">Marrakech</option>
-                            <option value="Agadir">Agadir</option>
-                            <option value="Meknès">Meknès</option>
-                            <option value="Nador">Nador</option>
-                            <option value="Youssoufia">Youssoufia</option>
-                        </select>
-
-                        <input id="city-input" type="text" placeholder="Autre ville..." aria-label="Saisir une ville"
-                            class="bg-stone-100 text-sm rounded-xl px-3 py-2 border border-stone-200 w-32" />
-
-                        <button type="submit"
-                            class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-3.5 py-2 rounded-xl">
-                            OK
-                        </button>
-                    </form>
-                </div>
-
-                <p id="weather-loader" class="hidden text-sm text-teal-700 py-4 text-center"> weather is loading
-                </p>
-                <p id="weather-error"
-                    class="hidden text-sm bg-red-50 text-red-700 border border-red-200 px-3 py-2 rounded-xl">
-                    unavailable city or error message
-                </p>
-
-                <div id="weather-data" class="space-y-3">
-                    <div class="flex items-center justify-between bg-stone-50 rounded-xl p-3.5 border border-stone-100">
-                        <div class="flex items-center gap-3">
-                            <span class="text-3xl"></span>
-                            <span id="weather-temp" class="text-3xl font-bold text-stone-900">23°C</span>
-                        </div>
-                        <div class="text-right text-xs text-stone-600 space-y-1">
-                            <p> wind : <strong id="weather-wind">12 km/h</strong></p>
-                            <p> rain : <strong id="weather-rain">0 mm</strong></p>
-                        </div>
-                    </div>
-
-                    <p id="weather-tip"
-                        class="text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-2 rounded-xl">
-                        <strong>advice :</strong> In dry weather., Continue morning watering.
-                    </p>
-                </div>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Total quantity</p>
+                <p id="kpi-qty" class="text-3xl font-bold text-stone-900 mt-1"></p>
             </div>
 
+            <div class="bg-white p-4 rounded-2xl border border-stone-200">
+                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Total value</p>
+                <p id="kpi-value" class="text-3xl font-bold text-teal-800 mt-1"></p>
+            </div>
         </section>
 
-        <section aria-label="Recherche et filtres"
-            class="bg-white p-3.5 rounded-2xl border border-stone-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="search-input" type="search" placeholder=" popular name  or  scientific.."
-                aria-label="search with name "
-                class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm" />
+        <!-- Weather -->
+        <section aria-label="Nursery weather" class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
 
-            <select id="filter-category" aria-label="Filtrer par catégorie"
-                class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm">
-                <option value="all">All categories</option>
-                <option value="Plante d'intérieur">Houseplant</option>
-                <option value="Aromatique">Aromatic</option>
-                <option value="Arbre fruitier">Fruit tree</option>
-                <option value="Succulente">Succulent</option>
-            </select>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Nursery weather</p>
+                    <h2 id="weather-city" class="text-xl font-bold text-stone-900">Casablanca</h2>
+                </div>
 
-            <select id="sort-select" aria-label="Trier l'inventaire"
-                class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm">
-                <option value="name-asc">Nom (A → Z)</option>
-                <option value="name-desc">Nom (Z → A)</option>
-                <option value="price-asc">Prix croissant</option>
-                <option value="price-desc">Descending pricet</option>
-                <option value="qty-asc">Growing stock</option>
-            </select>
-        </section>
+                <form id="weather-form" class="flex flex-wrap gap-2">
+                    <select id="city-select" aria-label="Choose a city"
+                        class="bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200">
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Safi">Safi</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Meknès">Meknès</option>
+                        <option value="Nador">Nador</option>
+                        <option value="Youssoufia">Youssoufia</option>
+                    </select>
 
+                    <input id="city-input" type="text" placeholder="Other city..." aria-label="Type a city"
+                        class="bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200 w-32" />
 
+                    <button type="submit"
+                        class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-sm">
+                        OK
+                    </button>
+                </form>
+            </div>
 
+            <p id="weather-loader" class="hidden text-sm text-teal-700 py-4 text-center">
+                Loading weather...
+            </p>
 
+            <p id="weather-error" class="hidden text-sm bg-red-50 text-red-700 border border-red-200 px-3 py-2 rounded-xl">
+                City not found or network error.
+            </p>
 
-        <section aria-label="Inventaire des plantes">
+            <div id="weather-data" class="space-y-3">
+                <div class="flex items-center justify-between bg-stone-50 rounded-xl p-3.5 border border-stone-100">
+                    <span id="weather-temp" class="text-4xl font-bold text-stone-900">23°C</span>
 
-            <div id="plants-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-            <div id="pagination" class="flex flex-wrap justify-center gap-2 mt-6"></div>
-
-        </section>
-
-
-
-
-
-
-
-        <template id="plant-template">
-
-            <article
-                class="card bg-white rounded-2xl border border-stone-200 p-3.5 flex gap-4 transition hover:shadow-sm">
-                <img class="image w-28 sm:w-32 h-36 rounded-xl object-cover shrink-0 bg-stone-100" src="" alt=""
-                    loading="lazy" />
-
-                <div class="flex-1 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-1.5">
-                            <span
-                                class="category text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full"></span>
-                            <span
-                                class="badge-critical hidden text-xs font-bold text-white bg-red-600 px-2.5 py-0.5 rounded-full">
-                                Stock critique
-                            </span>
-                        </div>
-
-                        <h3 class="name font-bold text-base text-stone-900 mt-1.5"></h3>
-                        <p class="scientific text-xs italic text-stone-500"></p>
-
-                        <div class="mt-2 space-y-0.5 text-xs text-stone-600">
-                            <p> <span class="exposition"></span> • <span class="watering"></span></p>
-                            <p class="stock-line"> Stock : <strong class="quantity"></strong> unités</p>
-                        </div>
-                    </div>
-
-                    <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between">
-                        <span class="font-bold text-sm text-orange-600"><span class="price"></span> DH</span>
-                        <div class="flex gap-1.5">
-                            <button type="button"
-                                class="btn-edit text-xs bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-lg font-medium">
-                                edite
-                            </button>
-                            <button type="button"
-                                class="btn-delete text-xs bg-red-50 hover:bg-red-100 text-red-600 px-2.5 py-1 rounded-lg font-medium">
-                                delete
-                            </button>
-                        </div>
+                    <div class="text-right text-sm text-stone-600 space-y-1">
+                        <p>Wind: <strong id="weather-wind">12 km/h</strong></p>
+                        <p>Rain: <strong id="weather-rain">0 mm</strong></p>
                     </div>
                 </div>
-            </article>
 
+                <p id="weather-tip"
+                    class="text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-2 rounded-xl">
+                    <strong>Tip:</strong> <span id="weather-tip-text">dry weather, water in the morning.</span>
+                </p>
+            </div>
+        </section>
 
+        <!-- Search and filters -->
+        <section aria-label="Search and filters"
+            class="bg-white p-4 rounded-2xl border border-stone-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
 
-        </template>
+            <div>
+                <label for="search-input" class="block text-xs font-semibold text-stone-700">Search</label>
+                <input id="search-input" type="search" placeholder="Common or scientific name..."
+                    aria-label="Search for a plant"
+                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm" />
+            </div>
 
+            <div>
+                <label for="filter-category" class="block text-xs font-semibold text-stone-700">Category</label>
+                <select id="filter-category" aria-label="Filter by category"
+                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
+                    <option value="all">All categories</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="sort-select" class="block text-xs font-semibold text-stone-700">Sort by</label>
+                <select id="sort-select" aria-label="Sort the inventory"
+                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
+                    <option value="name-asc">Name (A → Z)</option>
+                    <option value="name-desc">Name (Z → A)</option>
+                    <option value="price-asc">Price low to high</option>
+                    <option value="price-desc">Price high to low</option>
+                    <option value="qty-asc">Quantity low to high</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Inventory -->
+        <section aria-label="Plant inventory">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-bold text-teal-950">Inventory</h2>
+                <p id="plants-count" class="text-xs font-semibold text-stone-500"></p>
+            </div>
+
+            <div id="plants-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <p id="plants-empty"
+                class="hidden text-center text-stone-500 bg-white border border-stone-200 rounded-2xl p-6">
+                No plants found.
+            </p>
+        </section>
 
     </main>
 
-
-
-
-
+    <!-- Add / edit modal -->
     <div id="plant-modal" class="fixed hidden inset-0 bg-black/50 items-center justify-center p-4" role="dialog"
         aria-modal="true" aria-labelledby="modal-title">
+
         <div class="bg-white rounded-2xl border border-stone-200 max-w-md w-full p-5 space-y-4">
+
             <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-                <h3 id="modal-title" class="font-bold text-lg text-teal-950">Add a New Plant</h3>
-                <button id="btn-close-modal" type="button"
-                    class="text-stone-400 hover:text-stone-700 text-xl font-bold">&times;</button>
+                <h3 id="modal-title" class="font-bold text-lg text-teal-950">Add plant</h3>
+                <button id="btn-close-modal" type="button" aria-label="Close"
+                    class="text-stone-400 hover:text-stone-700 text-xl font-bold">
+                    &times;
+                </button>
             </div>
 
             <form id="plant-form" class="space-y-3" novalidate>
+
                 <div>
-                    <label for="input-name" class="block text-xs font-semibold text-stone-700">Common Name</label>
-                    <input id="input-name" type="text" placeholder="e.g., Spearmint"
-                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm" required />
-                    <p id="name-error" class=error-message text-red-500 text-xs> </p>
+                    <label for="input-name" class="block text-xs font-semibold text-stone-700">Common name</label>
+                    <input id="input-name" type="text" placeholder="e.g. Spearmint"
+                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
+                        required />
+                    <p id="name-error" class="error-message text-red-500 text-xs"></p>
                 </div>
 
                 <div>
                     <label for="input-scientific" class="block text-xs font-semibold text-stone-700">Scientific
-                        Name</label>
-                    <input id="input-scientific" type="text" placeholder="e.g., Mentha spicata"
-                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm italic"
+                        name</label>
+                    <input id="input-scientific" type="text" placeholder="e.g. Mentha spicata"
+                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm italic"
                         required />
-                    <p class=error-message> </p>
+                    <p id="scientific-error" class="error-message text-red-500 text-xs"></p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="input-category" class="block text-xs font-semibold text-stone-700">Category</label>
                         <select id="input-category"
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm"
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
                             required>
-                            <option value="Aromatique">Aromatic</option>
-                            <option value="Plante d'intérieur">Houseplant</option>
-                            <option value="Arbre fruitier">Fruit tree</option>
-                            <option value="Succulente">Succulent</option>
-                            <option value="Plante ornementale">Ornamental</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                     </div>
 
                     <div>
                         <label for="input-exposition" class="block text-xs font-semibold text-stone-700">Sun
-                            Exposure</label>
+                            exposure</label>
                         <select id="input-exposition"
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm"
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
                             required>
-                            <option value="Plein soleil">Full sun</option>
-                            <option value="Mi-ombre">Partial shade</option>
-                            <option value="Lumière indirecte">Indirect light</option>
-                            <option value="Ombre">Shade</option>
+                            <option value="Plein soleil">Plein soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Lumière indirecte">Lumière indirecte</option>
+                            <option value="Ombre">Ombre</option>
                         </select>
                     </div>
                 </div>
@@ -268,49 +219,105 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="input-qty" class="block text-xs font-semibold text-stone-700">Quantity</label>
-                        <input id="input-qty" type="number" min="0" placeholder="e.g., 15"
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm"
+                        <input id="input-qty" type="number" min="0" placeholder="e.g. 15"
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
                             required />
+                        <p id="qty-error" class="error-message text-red-500 text-xs"></p>
                     </div>
 
                     <div>
                         <label for="input-watering" class="block text-xs font-semibold text-stone-700">Watering</label>
                         <select id="input-watering"
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm"
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
                             required>
-                            <option value="Fréquent">Frequent</option>
-                            <option value="Modéré">Moderate</option>
-                            <option value="Faible">Low</option>
+                            <option value="Fréquent">Fréquent</option>
+                            <option value="Modéré">Modéré</option>
+                            <option value="Faible">Faible</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="input-price" class="block text-xs font-semibold text-stone-700">Unit Price
+                        <label for="input-price" class="block text-xs font-semibold text-stone-700">Unit price
                             (DH)</label>
-                        <input id="input-price" type="number" min="1" step="0.01" placeholder="e.g., 35"
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm"
+                        <input id="input-price" type="number" min="1" step="0.01" placeholder="e.g. 35"
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm"
                             required />
+                        <p id="price-error" class="error-message text-red-500 text-xs"></p>
                     </div>
 
                     <div>
-                        <label for="input-image" class="block text-xs font-semibold text-stone-700">Image URL</label>
+                        <label for="input-image" class="block text-xs font-semibold text-stone-700">Image (URL)</label>
                         <input id="input-image" type="url" placeholder="https://..."
-                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-sm" />
+                            class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm" />
                     </div>
                 </div>
 
                 <div class="pt-3 border-t border-stone-100 flex justify-end gap-2">
                     <button id="btn-cancel-modal" type="button"
-                        class="px-4 py-2 text-sm rounded-xl border border-stone-200 hover:bg-stone-50">Cancel</button>
+                        class="px-5 py-2.5 text-sm rounded-xl border border-stone-200 hover:bg-stone-50">
+                        Cancel
+                    </button>
                     <button type="submit"
-                        class="px-4 py-2 text-sm rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-semibold">Save</button>
+                        class="px-5 py-2.5 text-sm rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-semibold shadow-sm">
+                        Save
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
+
+
+
+    
+    <!-- Plant card template -->
+
+
+
+    <template id="plant-template">
+        <article class="card bg-white rounded-2xl border border-stone-200 p-3.5 flex gap-4">
+            <img class="image w-28 sm:w-32 h-36 rounded-xl object-cover shrink-0 bg-stone-100" src="" alt=""
+                loading="lazy" />
+
+            <div class="flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span
+                            class="category text-xs font-semibold text-teal-800 bg-teal-50 px-3 py-1 rounded-full"></span>
+                        <span
+                            class="badge-critical hidden text-xs font-bold text-white bg-red-600 px-3 py-1 rounded-full">
+                            Low stock
+                        </span>
+                    </div>
+
+                    <h3 class="name font-bold text-base text-stone-900 mt-1.5"></h3>
+                    <p class="scientific text-xs italic text-stone-500"></p>
+
+                    <div class="mt-2 space-y-0.5 text-sm text-stone-600">
+                        <p><span class="exposition"></span> • <span class="watering"></span></p>
+                        <p>Stock: <strong class="quantity"></strong> units</p>
+                    </div>
+                </div>
+
+                <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between">
+                    <span class="font-bold text-base text-orange-600"><span class="price"></span> DH</span>
+
+                    <div class="flex gap-1.5">
+                        <button type="button"
+                            class="edit text-sm bg-stone-100 hover:bg-stone-200 px-3 py-1.5 rounded-lg font-medium">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="delete text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-medium">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </template>
 
     <script type="module" src="main.js"></script>
 
