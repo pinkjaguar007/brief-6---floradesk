@@ -2,7 +2,7 @@
 export function searchPlants(plants, text) {
     const search = text.trim().toLowerCase();
 
-    // no text = keep everything
+    // no text  
     if (search === "") {
         return plants;
     }
@@ -14,3 +14,4 @@ export function searchPlants(plants, text) {
         return name.includes(search) || scientific.includes(search);
     });
 }
+

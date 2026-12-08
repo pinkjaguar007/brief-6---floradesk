@@ -12,3 +12,5 @@ export async function getPlants() {
     return data.plants;
 
  }
+
+ 

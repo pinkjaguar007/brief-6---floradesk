@@ -4,7 +4,6 @@ import { kpi } from './kpi.js';
 import { validateName, validateQuantite, validatePrice } from './validation.js';
 import { searchPlants } from './search.js';
 import { filterByCategory, sortPlants } from './filtre.js';
-import { EditDeleteB } from './editdelete.js';
 import { Weather } from './weather.js';
 
 
@@ -113,7 +112,7 @@ plantform.addEventListener("submit", (event) => {
 // adding or updating a plant in the plants array
 function addnewplant() {
 
-    let id = Date.now();
+    let id = String(Date.now());
     if (editingId) {
         id = editingId;
     }
@@ -149,14 +148,42 @@ function addnewplant() {
 }
 
 
-// edit and delete buttons (in editdelete.js)
-EditDeleteB(plants, openmodal, renderPlants, kpi);
 
-// weather (in weather.js)
+
+
+
+// edit and delete buttons
+const plantgrid = document.getElementById("plants-grid");
+
+plantgrid.addEventListener("click", (event) => {
+    const card = event.target.closest(".card");
+    if (!card) return;
+
+    // the id in the HTML is always a string
+    const id = card.dataset.id;
+    const index = plants.findIndex((plant) => plant.id === id);
+    if (index === -1) return;
+
+    // edit
+    if (event.target.closest(".edit")) {
+        openmodal(plants[index]);
+    }
+
+    // delete
+    if (event.target.closest(".delete")) {
+        plants.splice(index, 1);
+        renderPlants(plants);
+        kpi(plants);
+    }
+});
+
+
 Weather();
 
 
-// when I type in the search box
+//  search box
+
+
 searchinput.addEventListener("input", () => {
     const searched = searchPlants(plants, searchinput.value);
     const filtered = filterByCategory(searched, filtercategory.value);
@@ -166,7 +193,7 @@ searchinput.addEventListener("input", () => {
     kpi(plants);
 });
 
-// when I choose a category
+//  choose a category
 filtercategory.addEventListener("change", () => {
     const searched = searchPlants(plants, searchinput.value);
     const filtered = filterByCategory(searched, filtercategory.value);
