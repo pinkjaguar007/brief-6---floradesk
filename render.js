@@ -1,17 +1,29 @@
 
-
 const plantsGrid = document.getElementById('plants-grid');
+const plantsEmpty = document.getElementById('plants-empty');
+const plantsCount = document.getElementById('plants-count');
 const template = document.getElementById('plant-template');
 
 
-// renderPlants function  to show plants on the page 
-
-
-
+// show the plants on the page
 export function renderPlants(plants) {
 
     plantsGrid.innerHTML = "";
-    
+
+    // number of plants shown
+    if (plants.length === 1) {
+        plantsCount.textContent = "1 plant";
+    } else {
+        plantsCount.textContent = plants.length + " plants";
+    }
+
+    // no result
+    if (plants.length === 0) {
+        plantsEmpty.classList.remove("hidden");
+        return;
+    }
+
+    plantsEmpty.classList.add("hidden");
 
     plants.forEach((plant) => {
 
@@ -20,10 +32,10 @@ export function renderPlants(plants) {
         const card = clone.querySelector(".card");
         card.dataset.id = plant.id;
 
-          if (plant.quantity <= 5) {
-              card.classList.replace("border-stone-200", "border-red-300");
-              clone.querySelector(".badge-critical").classList.remove("hidden");
-          }
+        if (plant.quantity <= 5) {
+            card.classList.replace("border-stone-200", "border-red-300");
+            clone.querySelector(".badge-critical").classList.remove("hidden");
+        }
 
         const photo = clone.querySelector(".image");
         photo.src = plant.image;
@@ -37,16 +49,21 @@ export function renderPlants(plants) {
         clone.querySelector(".quantity").textContent = plant.quantity;
         clone.querySelector(".price").textContent = plant.price;
 
+
+
+
         plantsGrid.appendChild(clone);
 
-        console.log()
+
+    
+
     });
 }
 
 export function showError() {
     plantsGrid.innerHTML = `
-        <p class="col-span-full text-center text-red-600 bg-red-50 p-4 rounded-xl border border-red-200">
-            Erreur lors du chargement de l'inventaire. Vérifiez le fichier plants.json.
+        <p class="text-center text-red-600 bg-red-50 p-4 rounded-2xl border border-red-200">
+            Could not load the inventory. Check the plants.json file.
         </p>
     `;
 }
