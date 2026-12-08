@@ -32,13 +32,16 @@ export function renderPlants(plants) {
         const card = clone.querySelector(".card");
         card.dataset.id = plant.id;
 
-        if (plant.quantity <= 5) {
+        if (plant.quantity === 0) {
             card.classList.replace("border-stone-200", "border-red-300");
-            clone.querySelector(".badge-critical").classList.remove("hidden");
+            clone.querySelector(".badge-out").classList.remove("hidden");
+        } else if (plant.quantity <= 5) {
+            card.classList.replace("border-stone-200", "border-amber-300");
+            clone.querySelector(".badge-low").classList.remove("hidden");
         }
 
         const photo = clone.querySelector(".image");
-        photo.src = plant.image;
+        photo.src = plant.image || "plant-placeholder.svg";
         photo.alt = plant.name;
 
         clone.querySelector(".name").textContent = plant.name;

@@ -23,7 +23,6 @@ export function sortPlants(plants, sort) {
         return list.sort((a, b) => b.price - a.price);
 
 
-        
     }
 
     if (sort === "qty-asc") {

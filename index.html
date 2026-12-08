@@ -4,58 +4,123 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FloraDesk — Nursery management</title>
+    <title>FloraDesk — Nursery inventory</title>
+
+    <meta name="description"
+        content="FloraDesk is a small nursery inventory app for keeping track of plant stock, prices and the daily weather." />
+    <meta name="theme-color" content="#115e59" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FloraDesk — Nursery inventory" />
+    <meta property="og:description"
+        content="A simple plant inventory with live stock numbers, search, categories and weather for the nursery." />
+    <meta property="og:url" content="https://pinkjaguar007.github.io/brief-6---floradesk/" />
+    <meta property="og:image" content="https://pinkjaguar007.github.io/brief-6---floradesk/screenshot.png" />
+    <meta property="og:image:alt" content="FloraDesk nursery inventory dashboard" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        body {
+            font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Fraunces", Georgia, serif;
+        }
+
+        .kpi-number {
+            font-family: "Fraunces", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #0f766e;
+            outline-offset: 1px;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #0f766e;
+            outline-offset: 2px;
+        }
+    </style>
 </head>
 
-<body class="bg-orange-50/40 text-stone-800 min-h-screen">
+<body class="bg-[#faf7f1] text-stone-800 min-h-screen flex flex-col">
 
-    <header class="bg-white border-b border-stone-200">
-        <div class="w-full px-4 py-4 flex items-center justify-between gap-4">
+    <header class="bg-white border-b border-stone-200 border-t-4 border-t-teal-800">
+        <div class="w-full px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
             <div>
-                <h1 class="text-xl font-bold text-teal-950">FloraDesk</h1>
-                <p class="text-xs text-stone-500">Nursery management</p>
+                <h1 class="text-2xl font-semibold tracking-tight text-teal-950">FloraDesk</h1>
+                <p class="text-sm text-stone-500 mt-0.5">Inventory for a small plant nursery</p>
             </div>
 
             <button id="btn-open-modal" type="button"
-                class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm">
+                class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm shrink-0">
                 Add plant
             </button>
         </div>
     </header>
 
-    <main class="w-full px-4 py-6 space-y-6">
+    <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-        <!-- KPIs -->
+        <!-- Quick intro -->
+        <section aria-label="Page introduction"
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-teal-950">Today at the nursery</h2>
+                <p class="text-sm text-stone-500 mt-1">A quick look at stock, value and the weather at our Casablanca
+                    nursery.</p>
+            </div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">Prices in DH</p>
+        </section>
+
+        <!-- Stock overview -->
         <section aria-label="Stock indicators" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
-                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">References</p>
-                <p id="kpi-refs" class="text-3xl font-bold text-stone-900 mt-1"></p>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 border-t-2 border-t-teal-700">
+                <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Plant references</p>
+                <p id="kpi-refs" class="kpi-number text-3xl text-stone-900 mt-2"></p>
+                <p class="text-xs text-stone-400 mt-1">varieties with stock</p>
             </div>
 
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
-                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Total quantity</p>
-                <p id="kpi-qty" class="text-3xl font-bold text-stone-900 mt-1"></p>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 border-t-2 border-t-teal-700">
+                <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Units in stock</p>
+                <p id="kpi-qty" class="kpi-number text-3xl text-stone-900 mt-2"></p>
+                <p class="text-xs text-stone-400 mt-1">pots ready to sell</p>
             </div>
 
-            <div class="bg-white p-4 rounded-2xl border border-stone-200">
-                <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Total value</p>
-                <p id="kpi-value" class="text-3xl font-bold text-teal-800 mt-1"></p>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 border-t-2 border-t-orange-500">
+                <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Inventory value</p>
+                <p id="kpi-value" class="kpi-number text-3xl text-teal-800 mt-2"></p>
+                <p class="text-xs text-stone-400 mt-1">stock × unit price</p>
             </div>
         </section>
 
         <!-- Weather -->
-        <section aria-label="Nursery weather" class="bg-white rounded-2xl border border-stone-200 p-5 space-y-4">
+        <section aria-label="Nursery weather" class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-4">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wide text-teal-700">Nursery weather</p>
-                    <h2 id="weather-city" class="text-xl font-bold text-stone-900">Casablanca</h2>
+                    <h2 id="weather-city" class="text-xl font-semibold text-stone-900 mt-0.5">Casablanca</h2>
+                    <p class="text-xs text-stone-400 mt-0.5">Live conditions from Open-Meteo</p>
                 </div>
 
-                <form id="weather-form" class="flex flex-wrap gap-2">
+                <form id="weather-form" class="grid grid-cols-2 gap-2 sm:flex sm:items-center">
                     <select id="city-select" aria-label="Choose a city"
-                        class="bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200">
+                        class="col-span-2 sm:col-span-1 bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200">
                         <option value="Casablanca">Casablanca</option>
                         <option value="Rabat">Rabat</option>
                         <option value="Safi">Safi</option>
@@ -67,11 +132,11 @@
                     </select>
 
                     <input id="city-input" type="text" placeholder="Other city..." aria-label="Type a city"
-                        class="bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200 w-32" />
+                        class="bg-stone-100 text-sm rounded-xl px-3 py-2.5 border border-stone-200 w-full sm:w-36" />
 
                     <button type="submit"
                         class="bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-6 py-2.5 rounded-xl shadow-sm">
-                        OK
+                        Update
                     </button>
                 </form>
             </div>
@@ -80,91 +145,132 @@
                 Loading weather...
             </p>
 
-            <p id="weather-error" class="hidden text-sm bg-red-50 text-red-700 border border-red-200 px-3 py-2 rounded-xl">
+            <p id="weather-error" class="hidden text-sm bg-red-50 text-red-700 border border-red-200 px-3.5 py-2 rounded-xl">
                 City not found or network error.
             </p>
 
             <div id="weather-data" class="space-y-3">
-                <div class="flex items-center justify-between bg-stone-50 rounded-xl p-3.5 border border-stone-100">
-                    <span id="weather-temp" class="text-4xl font-bold text-stone-900">23°C</span>
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4 sm:gap-6 items-center bg-stone-50 rounded-xl p-4 border border-stone-100">
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-stone-400">Right now</p>
+                        <p id="weather-temp" class="kpi-number text-5xl text-stone-900 mt-1">23°C</p>
+                    </div>
 
-                    <div class="text-right text-sm text-stone-600 space-y-1">
-                        <p>Wind: <strong id="weather-wind">12 km/h</strong></p>
-                        <p>Rain: <strong id="weather-rain">0 mm</strong></p>
+                    <div class="flex sm:flex-col gap-6 sm:gap-1 text-sm text-stone-600 sm:text-right">
+                        <p>Wind <strong id="weather-wind">12 km/h</strong></p>
+                        <p>Rain <strong id="weather-rain">0 mm</strong></p>
                     </div>
                 </div>
 
                 <p id="weather-tip"
-                    class="text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-2 rounded-xl">
-                    <strong>Tip:</strong> <span id="weather-tip-text">dry weather, water in the morning.</span>
+                    class="text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200 px-4 py-2.5 rounded-xl">
+                    <strong>Care note:</strong> <span id="weather-tip-text">dry weather, water in the morning.</span>
                 </p>
             </div>
         </section>
 
         <!-- Search and filters -->
-        <section aria-label="Search and filters"
-            class="bg-white p-4 rounded-2xl border border-stone-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-            <div>
-                <label for="search-input" class="block text-xs font-semibold text-stone-700">Search</label>
-                <input id="search-input" type="search" placeholder="Common or scientific name..."
-                    aria-label="Search for a plant"
-                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm" />
+        <section aria-label="Search and filters" class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200">
+            <div class="mb-3">
+                <h2 class="text-lg font-semibold text-teal-950">Find a plant</h2>
+                <p class="text-xs text-stone-500 mt-0.5">Search the catalog or narrow it down by category.</p>
             </div>
 
-            <div>
-                <label for="filter-category" class="block text-xs font-semibold text-stone-700">Category</label>
-                <select id="filter-category" aria-label="Filter by category"
-                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
-                    <option value="all">All categories</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
-                </select>
-            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label for="search-input" class="block text-xs font-semibold text-stone-700">Search</label>
+                    <input id="search-input" type="search" placeholder="Common or scientific name..."
+                        aria-label="Search for a plant"
+                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm" />
+                </div>
 
-            <div>
-                <label for="sort-select" class="block text-xs font-semibold text-stone-700">Sort by</label>
-                <select id="sort-select" aria-label="Sort the inventory"
-                    class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
-                    <option value="name-asc">Name (A → Z)</option>
-                    <option value="name-desc">Name (Z → A)</option>
-                    <option value="price-asc">Price low to high</option>
-                    <option value="price-desc">Price high to low</option>
-                    <option value="qty-asc">Quantity low to high</option>
-                </select>
+                <div>
+                    <label for="filter-category" class="block text-xs font-semibold text-stone-700">Category</label>
+                    <select id="filter-category" aria-label="Filter by category"
+                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
+                        <option value="all">All categories</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="sort-select" class="block text-xs font-semibold text-stone-700">Sort by</label>
+                    <select id="sort-select" aria-label="Sort the inventory"
+                        class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm">
+                        <option value="name-asc">Name (A → Z)</option>
+                        <option value="name-desc">Name (Z → A)</option>
+                        <option value="price-asc">Price low to high</option>
+                        <option value="price-desc">Price high to low</option>
+                        <option value="qty-asc">Quantity low to high</option>
+                    </select>
+                </div>
             </div>
         </section>
 
         <!-- Inventory -->
         <section aria-label="Plant inventory">
-            <div class="flex items-center justify-between mb-3">
-                <h2 class="text-lg font-bold text-teal-950">Inventory</h2>
-                <p id="plants-count" class="text-xs font-semibold text-stone-500"></p>
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-3">
+                <div>
+                    <h2 class="text-lg font-semibold text-teal-950">Plant inventory</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">Everything currently on the floor.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="stock-note"
+                        class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full"></span>
+                    <p id="plants-count" aria-live="polite"
+                        class="text-xs font-semibold text-stone-600 bg-stone-100 px-3 py-1 rounded-full"></p>
+                </div>
             </div>
 
             <div id="plants-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-            <p id="plants-empty"
-                class="hidden text-center text-stone-500 bg-white border border-stone-200 rounded-2xl p-6">
-                No plants found.
-            </p>
+            <div id="plants-empty" class="hidden text-center bg-white border border-stone-200 rounded-2xl px-6 py-12">
+                <p class="font-semibold text-stone-700">No plants match.</p>
+                <p class="text-sm text-stone-500 mt-1">Try a different name or category, or clear the filters to see the
+                    full inventory.</p>
+                <button id="btn-reset-filters" type="button"
+                    class="mt-4 bg-teal-800 hover:bg-teal-900 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm">
+                    Clear filters
+                </button>
+            </div>
         </section>
 
     </main>
+
+    <footer class="border-t border-stone-200 bg-white">
+        <div
+            class="w-full px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+            <p>FloraDesk — a small nursery inventory project.</p>
+            <p>
+                Built with plain JavaScript and Tailwind CSS.
+                <a href="https://github.com/pinkjaguar007/brief-6---floradesk" target="_blank" rel="noreferrer"
+                    class="font-semibold text-teal-800 underline decoration-teal-200 underline-offset-2 hover:text-teal-900">
+                    View the source
+                </a>
+            </p>
+        </div>
+    </footer>
 
     <!-- Add / edit modal -->
     <div id="plant-modal" class="fixed hidden inset-0 bg-black/50 items-center justify-center p-4" role="dialog"
         aria-modal="true" aria-labelledby="modal-title">
 
-        <div class="bg-white rounded-2xl border border-stone-200 max-w-md w-full p-5 space-y-4">
+        <div
+            class="bg-white rounded-2xl border border-stone-200 max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
 
-            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
-                <h3 id="modal-title" class="font-bold text-lg text-teal-950">Add plant</h3>
+            <div class="flex items-start justify-between border-b border-stone-100 pb-3">
+                <div>
+                    <h3 id="modal-title" class="font-semibold text-lg text-teal-950">Add plant</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">All fields are required except the image.</p>
+                </div>
                 <button id="btn-close-modal" type="button" aria-label="Close"
-                    class="text-stone-400 hover:text-stone-700 text-xl font-bold">
+                    class="text-stone-400 hover:text-stone-700 text-xl font-bold px-1">
                     &times;
                 </button>
             </div>
@@ -248,7 +354,8 @@
                     </div>
 
                     <div>
-                        <label for="input-image" class="block text-xs font-semibold text-stone-700">Image (URL)</label>
+                        <label for="input-image" class="block text-xs font-semibold text-stone-700">Image URL
+                            (optional)</label>
                         <input id="input-image" type="url" placeholder="https://..."
                             class="mt-1 w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 text-sm" />
                     </div>
@@ -268,31 +375,28 @@
         </div>
     </div>
 
-
-
-
-    
     <!-- Plant card template -->
-
-
-
     <template id="plant-template">
         <article class="card bg-white rounded-2xl border border-stone-200 p-3.5 flex gap-4">
-            <img class="image w-28 sm:w-32 h-36 rounded-xl object-cover shrink-0 bg-stone-100" src="" alt=""
+            <img class="image w-24 sm:w-28 h-36 sm:h-40 rounded-xl object-cover shrink-0 bg-stone-100" src="" alt=""
                 loading="lazy" />
 
-            <div class="flex-1 flex flex-col justify-between">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <span
-                            class="category text-xs font-semibold text-teal-800 bg-teal-50 px-3 py-1 rounded-full"></span>
+                            class="category text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-100 px-2.5 py-1 rounded-full"></span>
                         <span
-                            class="badge-critical hidden text-xs font-bold text-white bg-red-600 px-3 py-1 rounded-full">
+                            class="badge-low hidden text-xs font-bold text-amber-950 bg-amber-200 border border-amber-300 px-2.5 py-1 rounded-full">
                             Low stock
+                        </span>
+                        <span
+                            class="badge-out hidden text-xs font-bold text-white bg-red-600 px-2.5 py-1 rounded-full">
+                            Out of stock
                         </span>
                     </div>
 
-                    <h3 class="name font-bold text-base text-stone-900 mt-1.5"></h3>
+                    <h3 class="name font-semibold text-lg leading-snug text-stone-900 mt-1.5"></h3>
                     <p class="scientific text-xs italic text-stone-500"></p>
 
                     <div class="mt-2 space-y-0.5 text-sm text-stone-600">
@@ -301,16 +405,19 @@
                     </div>
                 </div>
 
-                <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between">
-                    <span class="font-bold text-base text-orange-600"><span class="price"></span> DH</span>
+                <div class="pt-2 mt-2 border-t border-stone-100 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold text-base leading-tight text-orange-600"><span class="price"></span> DH</p>
+                        <p class="text-xs text-stone-400">per unit</p>
+                    </div>
 
                     <div class="flex gap-1.5">
                         <button type="button"
-                            class="edit text-sm bg-stone-100 hover:bg-stone-200 px-3 py-1.5 rounded-lg font-medium">
+                            class="edit text-sm bg-white border border-stone-200 hover:bg-stone-50 px-3 py-1.5 rounded-lg font-medium">
                             Edit
                         </button>
                         <button type="button"
-                            class="delete text-sm bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg font-medium">
+                            class="delete text-sm bg-white border border-stone-200 text-red-600 hover:bg-red-50 hover:border-red-200 px-3 py-1.5 rounded-lg font-medium">
                             Delete
                         </button>
                     </div>
