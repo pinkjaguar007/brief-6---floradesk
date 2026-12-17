@@ -13,7 +13,7 @@ A small plant nursery inventory that I built to practise JavaScript. It started 
 - Shows 120 sample plants in 5 categories.
 - Counts plant references still in stock, total units and the value of the inventory.
 - Marks plants as **Low stock** (1 to 5 units) or **Out of stock**.
-- Searches by common or scientific name.
+- Searches by common or scientific name (accents are ignored).
 - Filters by category and sorts by name, price or quantity.
 - Fetches the current weather for the nursery from Open-Meteo.
 - Lets you add, edit and delete a plant, with form validation.

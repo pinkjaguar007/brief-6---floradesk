@@ -1,17 +1,21 @@
 // search by common name or scientific name
-export function searchPlants(plants, text) {
-    const search = text.trim().toLowerCase();
+// accents are ignored so "melisse" finds "Mélisse Officinale"
+function normalize(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
 
-    // no text  
+export function searchPlants(plants, text) {
+    const search = normalize(text.trim());
+
+    // no text
     if (search === "") {
         return plants;
     }
 
     return plants.filter((plant) => {
-        const name = plant.name.toLowerCase();
-        const scientific = plant.scientificName.toLowerCase();
+        const name = normalize(plant.name);
+        const scientific = normalize(plant.scientificName);
 
         return name.includes(search) || scientific.includes(search);
     });
 }
-

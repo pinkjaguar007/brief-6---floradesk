@@ -41,8 +41,18 @@ export function renderPlants(plants) {
         }
 
         const photo = clone.querySelector(".image");
+        photo.onerror = () => {
+            photo.onerror = null;
+            photo.src = "plant-placeholder.svg";
+        };
         photo.src = plant.image || "plant-placeholder.svg";
         photo.alt = plant.name;
+
+        const editButton = clone.querySelector(".edit");
+        editButton.setAttribute("aria-label", "Edit " + plant.name);
+
+        const deleteButton = clone.querySelector(".delete");
+        deleteButton.setAttribute("aria-label", "Delete " + plant.name);
 
         clone.querySelector(".name").textContent = plant.name;
         clone.querySelector(".scientific").textContent = plant.scientificName;

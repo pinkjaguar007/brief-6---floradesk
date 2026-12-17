@@ -91,7 +91,7 @@ function openmodal(plant) {
         inputwatering.value = plant.watering;
         inputqty.value = plant.quantity;
         inputprice.value = plant.price;
-        inputimage.value = plant.image;
+        inputimage.value = plant.image || "";
         modaltitle.textContent = "Edit plant";
     } else {
         modaltitle.textContent = "Add plant";
@@ -99,7 +99,8 @@ function openmodal(plant) {
 
     plantmodal.classList.remove("hidden");
     plantmodal.classList.add("flex");
-      
+    inputname.focus();
+
 }
 
 function closemodal() {
@@ -211,6 +212,7 @@ plantgrid.addEventListener("click", (event) => {
 
     // delete
     if (event.target.closest(".delete")) {
+        if (!window.confirm("Delete " + plants[index].name + "?")) return;
         plants.splice(index, 1);
         applyFilters();
     }
